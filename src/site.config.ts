@@ -42,3 +42,13 @@ export const ROUTES = {
   profile: '/profile',
   admin: '/admin',
 } as const
+
+/** A route's canonical URL: the bare origin for the homepage, origin + path otherwise. */
+export const canonicalUrl = (path: string = ROUTES.home): string =>
+  `${SITE.url}${path === ROUTES.home ? '' : path}`
+
+/**
+ * Routes search engines should list in /sitemap.xml. Profile is per-user and admin is
+ * private, so both carry noindex and stay off this list. A new public page goes here.
+ */
+export const INDEXED_ROUTES: readonly string[] = [ROUTES.home, ROUTES.leaderboard, ROUTES.vote]

@@ -17,7 +17,7 @@ export default function Profile() {
     { enabled: !!session, ...WARMUP_RETRY }
   )
 
-  const meta = <PageMeta title="Profile" path={ROUTES.profile} />
+  const meta = <PageMeta title="Profile" path={ROUTES.profile} noIndex />
 
   if (!session) {
     return (

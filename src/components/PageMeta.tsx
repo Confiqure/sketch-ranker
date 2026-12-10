@@ -1,5 +1,5 @@
 import Head from 'next/head'
-import { SITE } from '@/site.config'
+import { SITE, canonicalUrl } from '@/site.config'
 
 // Per-page <head>: title, description, canonical, and the full OG/Twitter share
 // card — all derived from site.config.ts so no page hand-rolls meta tags.
@@ -9,14 +9,14 @@ type PageMetaProps = {
   description?: string
   /** Route path for the canonical/OG url, e.g. "/vote". Defaults to the homepage. */
   path?: string
-  /** Keep private surfaces (admin) out of search indexes. */
+  /** Keep private surfaces (admin, a user's profile) out of search indexes. */
   noIndex?: boolean
 }
 
 const PageMeta = ({ title, description, path = '/', noIndex = false }: PageMetaProps) => {
   const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title
   const desc = description ?? SITE.description
-  const url = `${SITE.url}${path === '/' ? '' : path}`
+  const url = canonicalUrl(path)
   const image = `${SITE.url}${SITE.ogImage}`
 
   return (
