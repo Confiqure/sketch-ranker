@@ -27,7 +27,7 @@
     "@trpc/server": "^11.18.0",
     "canvas-confetti": "^1.9.4",
     "dotenv": "^17.4.2",
-    "next": "^16.4.2",
+    "next": "^16.4.6",
     "next-auth": "^4.24.15",
     "prisma": "^7.8.0",
     "react": "^19.2.7",
@@ -42,7 +42,7 @@
     "@typescript-eslint/eslint-plugin": "^8.63.0",
     "@typescript-eslint/parser": "^8.63.0",
     "eslint": "^9.39.4",
-    "eslint-config-next": "^16.4.2",
+    "eslint-config-next": "^16.4.6",
     "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
     "lint-staged": "^17.0.8",
@@ -65,5 +65,8 @@
     "sharp@0.34.5": true,
     "@prisma/engines@7.8.0": true,
     "prisma@7.8.0": true
+  },
+  "overrides": {
+    "effect": "3.22.6"
   }
 }
