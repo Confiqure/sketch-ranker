@@ -31,11 +31,7 @@ const SketchApp: AppType = ({ Component, pageProps: { session, ...pageProps } }:
           <title>Comedy Sketch Ranker</title>
         </Head>
         {umamiWebsiteId && (
-          <Script
-            defer
-            data-website-id={umamiWebsiteId}
-            src={`${umamiHost}/script.js`}
-          />
+          <Script defer data-website-id={umamiWebsiteId} src={`${umamiHost}/script.js`} />
         )}
         <div className={`${bungee.variable} min-h-screen bg-cream`}>
           <NavBar />
